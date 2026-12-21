@@ -1,0 +1,29 @@
+PROBLEME
+    Les etudiants ne savent pas quelles salles sont libres, ils doivent demander a l'administration.
+HISTOIRES UTILISATEUR
+    En tant qu'etudiant, je veux me connecter dans l'application, afin de voir les salles disponibles
+    En tant qu'etudiant, je veux voir les salles libres demain, afin de choisir un creneau.
+    En tant qu'etudiant, je veux choisir un creneau pour une salle libre, afin de reserver cette salle.
+    En tant qu'etudiant, je veux reserver la salle dont j'ai choisi le creneau, afin de la preserver pour moi demain.
+    En tant qu'etudiant, je veux annuler une salle que j'ai reserve, afin de choisir un autre salle disponible.
+EXIGENCES NON-FONCTIONNELLES
+    La liste des salles s'affiche en moins de 2 secondes.
+    Seuls les utilisateurs connectes peuvent reserver.
+    Les donnees sont sauvegardees chaque jour
+ITERATIONS
+    Voir les salles libres
+    Reserver un salle
+    Annuler et recevoir un confirmation
+KANBAN
+
+| A faire | En cours | Fait |
+| --- | --- | --- |
+|4. Fonctionnalite de reservation 5. Fonctionnalite d'annulation de reservation | 2. Fonctionnalite de recherches des salles 3. Fonctionnalite de choix du creneau | 1. Fonctionnalite de connection de l'utilisateur |
+
+DEFINITION OF DONE
+    Ecriture du code
+    Test du code en vert
+    Lecture du code (Refactoring)
+    Mettre a jour la documentation
+    Deploiement
+    
