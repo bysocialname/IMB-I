@@ -39,4 +39,71 @@
 | Loi de Little | Debit = Nombre de taches/Duree total - WIP = 12 - Temps de cycle moyen = WIP/Debit | Debit = 0.4 - Temps de cycle moyen = 30 jours |
 | WIP limite a 3 | Debit = Nombre de tache/Duree total - WIP = 3 - Temps de cycle moyen = WIP/Debit | Debit = 0.4 - Temps de cycle moyen = 7.5 jours |
 
-## Module 2 : 
+## Module 2 : Python Avancee
+
+1. Refractorise une fonction de 60 lignes de ton choix en trois fonctions pures et un fonction d'orchestration; ecris un test pour chacune
+
+```python
+def traiter_commandes_boutique(
+    commandes: list[dict[str, object]],
+    taux_tva: float = 0.18,
+    remise_fidelite: float = 0.10,
+    seuil_fidelite: float = 50000.0,
+    devises_acceptees: tuple[str, ...] = ("XOF", "EUR"),
+) -> dict[str, object]:
+    total_ht_valide = 0.0
+    total_ttc_valide = 0.0
+    total_remises = 0.0
+    commandes_valides: list[dict[str, object]] = []
+    commandes_rejetees: list[dict[str, str]] = []
+
+    for index, commande in enumerate(commandes, start=1):
+        identifiant = str(commande.get("id", f"CMD-{index}"))
+        devise = str(commande.get("devise", "XOF")).upper()
+
+        if devise not in devises_acceptees:
+            commandes_rejetees.append({
+                "id": identifiant,
+                "raison": f"Devise non supportée : {devise}",
+            })
+            continue
+
+        try:
+            montant_brut = float(commande["montant"])
+            quantite = int(commande.get("quantite", 1))
+        except (KeyError, TypeError, ValueError):
+            commandes_rejetees.append({
+                "id": identifiant,
+                "raison": "Montant ou quantité invalide",
+            })
+            continue
+
+        if montant_brut <= 0 or quantite <= 0:
+            commandes_rejetees.append({
+                "id": identifiant,
+                "raison": "Valeurs négatives ou nulles interdites",
+            })
+            continue
+
+        sous_total = montant_brut * quantite
+        est_fidele = bool(commande.get("client_fidele", False))
+        remise = sous_total * remise_fidelite if (est_fidele and sous_total >= seuil_fidelite) else 0.0
+        montant_ht = sous_total - remise
+        montant_ttc = montant_ht * (1 + taux_tva)
+
+        total_remises += remise
+        total_ht_valide += montant_ht
+        total_ttc_valide += montant_ttc
+        commandes_valides.append({
+            "id": identifiant,
+            "montant_ttc": round(montant_ttc, 2),
+        })
+
+    return {
+        "nombre_valides": len(commandes_valides),
+        "total_ttc": round(total_ttc_valide, 2),
+        "rejets": commandes_rejetees,
+    }
+```
+
+Consulter le fichier refractorise : <a href="refractoring.py"> refractoring </a>
