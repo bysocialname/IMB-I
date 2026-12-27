@@ -118,4 +118,16 @@ def traiter_commandes_boutique(
     }
 ```
 
-Consulter le fichier refractorise : <a href="refractoring.py"> refractoring </a>
+Consulter le fichier refractorise : <a href="src/refractoring.py"> refractoring </a>
+
+2. Implemente un decorateur `retry(times, exceptions)` et teste-le avec une fonction qui echoue deux fois puis reussit.
+
+Consulter le fichier retry : <a href="src/retry.py"> retry </a>
+
+3. Ecris un generateur qui lit un CSV de plusieurs millions de lignes et calcule une moyenne avec une memoire constante.
+
+Consulter le fichier yield : <a href="src/yield.py"> Generateur yield </a>
+Data : <a href="donnees.csv"> Fichier CSV</a>
+
+4. Configure `ruff`, `mypy`, `pytest` et `pre-commit` dans un depot neuf et fait passer le tout en vert
+![Tout en Vert](success.png)
