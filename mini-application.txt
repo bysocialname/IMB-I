@@ -26,4 +26,3 @@ DEFINITION OF DONE
     Lecture du code (Refactoring)
     Mettre a jour la documentation
     Deploiement
-    

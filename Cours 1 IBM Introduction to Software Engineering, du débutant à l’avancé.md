@@ -229,24 +229,27 @@ Ouvre un terminal dans ce dossier et lance `python3 bonjour.py`. Tu dois voir `B
 **Les briques de base.** Les huit idées ci-dessous suffisent pour écrire de vrais petits programmes. Recopie le code, lance-le, puis modifie-le pour voir ce qui change.
 
 ```python
-age = 21                       # entier (int)
-taille = 1.75                  # nombre à virgule (float)
-prenom = "Awa"                 # texte (str)
-majeur = age >= 18             # vrai ou faux (bool)
+age = 21  # entier (int)
+taille = 1.75  # nombre à virgule (float)
+prenom = "Awa"  # texte (str)
+majeur = age >= 18  # vrai ou faux (bool)
 
-notes = [12, 15.5, 9, 17]      # liste : une suite de valeurs
-etudiant = {"nom": "Awa", "groupe": 1}   # dictionnaire : des paires clé et valeur
+notes = [12, 15.5, 9, 17]  # liste : une suite de valeurs
+etudiant = {
+    "nom": "Awa",
+    "groupe": 1,
+}  # dictionnaire : des paires clé et valeur
 
-if majeur:                     # condition : choisir selon un cas
+if majeur:  # condition : choisir selon un cas
     print(prenom, "est majeur(e)")
 else:
     print(prenom, "est mineur(e)")
 
-for note in notes:             # boucle : répéter pour chaque élément
+for note in notes:  # boucle : répéter pour chaque élément
     print("Note :", note)
 
 
-def moyenne(valeurs):          # fonction : un bloc réutilisable
+def moyenne(valeurs):  # fonction : un bloc réutilisable
     return sum(valeurs) / len(valeurs)
 
 
@@ -414,6 +417,7 @@ def timed(fn):
             return fn(*args, **kwargs)
         finally:
             print(f"{fn.__name__}: {time.perf_counter() - start:.4f}s")
+
     return wrapper
 
 
@@ -499,7 +503,7 @@ class Livre:
 
 livre = Livre("Une si longue lettre", "Mariama Bâ")
 livre.emprunter()
-print(livre.disponible)   # False
+print(livre.disponible)  # False
 ```
 
 `__init__` s’exécute à la création de l’objet ; `self` désigne l’objet lui-même.
@@ -554,7 +558,7 @@ def facturer(prix, tarif=plein_tarif):
     return tarif(prix)
 
 
-print(facturer(1000))                  # 1000
+print(facturer(1000))  # 1000
 print(facturer(1000, tarif_etudiant))  # 700
 ```
 
@@ -655,6 +659,7 @@ def no_discount(total_cents: int) -> int:
 def percent(p: int) -> Discount:
     def apply(total_cents: int) -> int:
         return total_cents * (100 - p) // 100
+
     return apply
 
 
@@ -1107,8 +1112,11 @@ class ReservationOut(ReservationIn):
     id: int
 
 
-@app.post("/reservations", response_model=ReservationOut,
-          status_code=status.HTTP_201_CREATED)
+@app.post(
+    "/reservations",
+    response_model=ReservationOut,
+    status_code=status.HTTP_201_CREATED,
+)
 def create(r: ReservationIn):
     new_id = len(_db) + 1
     _db[new_id] = {"id": new_id, **r.model_dump()}
@@ -1129,7 +1137,12 @@ def test_create_then_read():
     r = client.post("/reservations", json={"room": "A1", "seats": 4})
     assert r.status_code == 201
     assert client.get(f"/reservations/{r.json()['id']}").json()["room"] == "A1"
-    assert client.post("/reservations", json={"room": "A1", "seats": 0}).status_code == 422
+    assert (
+        client.post(
+            "/reservations", json={"room": "A1", "seats": 0}
+        ).status_code
+        == 422
+    )
 ```
 
 ### Full-Stack Web Development

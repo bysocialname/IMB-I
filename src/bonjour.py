@@ -17,10 +17,12 @@ else:
 for note in notes:
     print("Note :", note)
 
-def moyenne(valeurs):
+
+def moyenne(valeurs: list[float]) -> float:
     return sum(valeurs) / len(valeurs)
+
 
 print("Moyenne :", moyenne(notes))
 
 for i in range(1, 11):
-    print("7 x", i, "=", 7*i)
+    print(f"7 x {i} = {i * 7}")

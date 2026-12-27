@@ -1,0 +1,8 @@
+.coverage
+.venv/*
+.ruff/*
+.pytest/*
+.mypy/*
+__pycache__/*
+.pre-commit*
+pyproject*

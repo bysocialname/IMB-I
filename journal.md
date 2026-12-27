@@ -62,42 +62,54 @@ def traiter_commandes_boutique(
         devise = str(commande.get("devise", "XOF")).upper()
 
         if devise not in devises_acceptees:
-            commandes_rejetees.append({
-                "id": identifiant,
-                "raison": f"Devise non supportée : {devise}",
-            })
+            commandes_rejetees.append(
+                {
+                    "id": identifiant,
+                    "raison": f"Devise non supportée : {devise}",
+                }
+            )
             continue
 
         try:
             montant_brut = float(commande["montant"])
             quantite = int(commande.get("quantite", 1))
         except (KeyError, TypeError, ValueError):
-            commandes_rejetees.append({
-                "id": identifiant,
-                "raison": "Montant ou quantité invalide",
-            })
+            commandes_rejetees.append(
+                {
+                    "id": identifiant,
+                    "raison": "Montant ou quantité invalide",
+                }
+            )
             continue
 
         if montant_brut <= 0 or quantite <= 0:
-            commandes_rejetees.append({
-                "id": identifiant,
-                "raison": "Valeurs négatives ou nulles interdites",
-            })
+            commandes_rejetees.append(
+                {
+                    "id": identifiant,
+                    "raison": "Valeurs négatives ou nulles interdites",
+                }
+            )
             continue
 
         sous_total = montant_brut * quantite
         est_fidele = bool(commande.get("client_fidele", False))
-        remise = sous_total * remise_fidelite if (est_fidele and sous_total >= seuil_fidelite) else 0.0
+        remise = (
+            sous_total * remise_fidelite
+            if (est_fidele and sous_total >= seuil_fidelite)
+            else 0.0
+        )
         montant_ht = sous_total - remise
         montant_ttc = montant_ht * (1 + taux_tva)
 
         total_remises += remise
         total_ht_valide += montant_ht
         total_ttc_valide += montant_ttc
-        commandes_valides.append({
-            "id": identifiant,
-            "montant_ttc": round(montant_ttc, 2),
-        })
+        commandes_valides.append(
+            {
+                "id": identifiant,
+                "montant_ttc": round(montant_ttc, 2),
+            }
+        )
 
     return {
         "nombre_valides": len(commandes_valides),
